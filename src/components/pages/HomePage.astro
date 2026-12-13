@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../sections/SiteHeader.astro';
+import Hero from '../sections/Hero.astro';
+import Services from '../sections/Services.astro';
+import Visit from '../sections/Visit.astro';
+import ShopTeaser from '../sections/ShopTeaser.astro';
+import SiteFooter from '../sections/SiteFooter.astro';
+import { home } from '../../content/home';
+import { privacy } from '../../content/privacy';
+import { homePath, type Lang } from '../../content/i18n';
+import { whatsappUrl } from '../../content/site';
+import { floristJsonLd } from '../../content/structured-data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = home[lang];
+---
+<BaseLayout
+  lang={lang}
+  title={copy.meta.title}
+  description={copy.meta.description}
+  alternates={homePath}
+  skipLabel={copy.a11y.skipToContent}
+  jsonLd={floristJsonLd(lang)}
+>
+  <SiteHeader slot="header" lang={lang} langHrefs={homePath} languageNavLabel={copy.a11y.languageNav} />
+  <Hero copy={copy.hero} whatsappMessage={copy.whatsappMessage} />
+  <Services copy={copy.services} />
+  <Visit lang={lang} copy={copy.visit} whatsappMessage={copy.whatsappMessage} />
+  <ShopTeaser copy={copy.shop} />
+  <SiteFooter
+    slot="footer"
+    lang={lang}
+    followLabel={copy.footer.follow}
+    creditLabel={copy.footer.credit}
+    privacyLabel={privacy[lang].linkLabel}
+    whatsappHref={whatsappUrl(copy.whatsappMessage)}
+  />
+</BaseLayout>

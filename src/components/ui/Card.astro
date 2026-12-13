@@ -1,0 +1,16 @@
+---
+interface Props { as?: 'article' | 'li' | 'div' }
+const { as: Tag = 'div' } = Astro.props;
+---
+<Tag class="card"><slot /></Tag>
+
+<style>
+  @layer components {
+    .card {
+      background: var(--color-surface-raised);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-1);
+    }
+  }
+</style>

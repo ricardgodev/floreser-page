@@ -1,0 +1,77 @@
+---
+import { Picture } from 'astro:assets';
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import heroImage from '../../assets/photos/hero.jpg';
+import { site, whatsappUrl } from '../../content/site';
+import type { HomeCopy } from '../../content/types';
+
+interface Props { copy: HomeCopy['hero']; whatsappMessage: string }
+const { copy, whatsappMessage } = Astro.props;
+---
+<section class="hero" aria-labelledby="hero-title">
+  <Container>
+    <div class="hero__panel">
+      <div class="hero__text">
+        <p class="hero__eyebrow">{copy.eyebrow}</p>
+        <h1 id="hero-title">{copy.title}</h1>
+        <div class="hero__actions">
+          <Button href={whatsappUrl(whatsappMessage)} external>{copy.primaryCta}</Button>
+          <Button href={site.social.instagram} variant="secondary" external>{copy.secondaryCta}</Button>
+        </div>
+      </div>
+      <Picture
+        class="hero__image"
+        src={heroImage}
+        alt={copy.imageAlt}
+        formats={['avif', 'webp']}
+        widths={[320, 480, 640]}
+        sizes="(min-width: 768px) 420px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <p class="hero__badge">24/7</p>
+    </div>
+  </Container>
+</section>
+
+<style>
+  @layer components {
+    .hero { padding-top: var(--space-2); }
+    .hero__panel {
+      position: relative;
+      display: grid;
+      gap: var(--space-5);
+      align-items: center;
+      padding: var(--space-7) var(--space-5) var(--space-5);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 10% 90%, var(--color-surface-highlight) 0, transparent 45%),
+        var(--color-surface-tint);
+    }
+    .hero__eyebrow {
+      color: var(--color-text-accent);
+      font-weight: 600;
+      font-size: var(--step--1);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .hero h1 { margin-block: var(--space-2) var(--space-5); max-width: 22ch; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    .hero__image { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-md); }
+    .hero__badge {
+      position: absolute;
+      top: var(--space-4);
+      left: var(--space-4);
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-pill);
+      background: var(--color-badge);
+      color: var(--color-text-inverse);
+      font-weight: 700;
+      font-size: var(--step--1);
+    }
+    @media (min-width: 768px) {
+      .hero__panel { grid-template-columns: 1.2fr 1fr; padding: var(--space-7); }
+    }
+  }
+</style>

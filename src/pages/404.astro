@@ -1,6 +1,21 @@
 ---
-import '../styles/site.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Button from '../components/ui/Button.astro';
+import { homePath } from '../content/i18n';
 ---
-<!doctype html>
-<html lang="es"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>404 · FloreSer GDL</title><link rel="icon" href="/favicon.svg" type="image/svg+xml" /></head>
-<body><main class="hero"><h1>404</h1><p>Página no encontrada · Page not found</p><p><a class="btn" href="/">FloreSer GDL</a></p></main></body></html>
+<BaseLayout lang="es" title="404 · FloreSer GDL" description="Página no encontrada · Page not found" alternates={homePath} skipLabel="Saltar al contenido">
+  <Container>
+    <div class="not-found">
+      <h1>404</h1>
+      <p>Página no encontrada · Page not found</p>
+      <Button href="/">FloreSer GDL</Button>
+    </div>
+  </Container>
+</BaseLayout>
+
+<style>
+  @layer components {
+    .not-found { display: grid; justify-items: start; gap: var(--space-4); padding-block: var(--space-section); }
+  }
+</style>

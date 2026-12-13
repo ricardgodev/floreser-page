@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import Container from '../ui/Container.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import logo from '../../assets/photos/logo.jpg';
+import { homePath, type Lang } from '../../content/i18n';
+
+interface Props { lang: Lang; langHrefs: Record<Lang, string>; languageNavLabel: string }
+const { lang, langHrefs, languageNavLabel } = Astro.props;
+---
+<header class="site-header">
+  <Container>
+    <div class="site-header__bar">
+      <a class="brand" href={homePath[lang]}>
+        <Image src={logo} alt="" width={48} height={48} densities={[1, 2]} format="webp" loading="eager" />
+        <span>Flore<span class="brand__accent">Ser</span> GDL</span>
+      </a>
+      <LanguageSwitcher lang={lang} hrefs={langHrefs} label={languageNavLabel} />
+    </div>
+  </Container>
+</header>
+
+<style>
+  @layer components {
+    .site-header__bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding-block: var(--space-4);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-family: var(--font-serif);
+      font-size: var(--step-1);
+      color: var(--color-text);
+      text-decoration: none;
+    }
+    .brand img { border-radius: 50%; }
+    .brand__accent { color: var(--color-text-accent); }
+  }
+</style>

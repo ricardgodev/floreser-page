@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../sections/SiteHeader.astro';
+import PrivacyArticle from '../sections/PrivacyArticle.astro';
+import SiteFooter from '../sections/SiteFooter.astro';
+import { home } from '../../content/home';
+import { privacy } from '../../content/privacy';
+import { privacyPath, type Lang } from '../../content/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = privacy[lang];
+const a11y = home[lang].a11y;
+---
+<BaseLayout
+  lang={lang}
+  title={`${copy.meta.title} · FloreSer GDL`}
+  description={copy.meta.description}
+  alternates={privacyPath}
+  skipLabel={a11y.skipToContent}
+>
+  <SiteHeader slot="header" lang={lang} langHrefs={privacyPath} languageNavLabel={a11y.languageNav} />
+  <PrivacyArticle lang={lang} copy={copy} />
+  <SiteFooter slot="footer" lang={lang} privacyLabel={copy.linkLabel} />
+</BaseLayout>

@@ -1,0 +1,10 @@
+---
+import Section from '../ui/Section.astro';
+import type { HomeCopy } from '../../content/types';
+
+interface Props { copy: HomeCopy['shop'] }
+const { copy } = Astro.props;
+---
+<Section id="tienda" title={copy.title} tone="strong">
+  <p>{copy.text}</p>
+</Section>

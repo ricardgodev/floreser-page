@@ -1,0 +1,79 @@
+/*
+  FloreSer design tokens.
+  1. Primitives: raw values (brand palette from the logo, type scale, spacing, radii, shadows).
+  2. Semantic: what components use. Components must never reference primitives or raw hex.
+*/
+@layer tokens {
+  :root {
+    /* Primitives: colour */
+    --navy-900: #121a3d;
+    --navy-800: #1f2a5c;
+    --periwinkle-700: #3d4c8f;
+    --periwinkle-500: #5b6fb8;
+    --periwinkle-200: #c9d3f5;
+    --periwinkle-100: #dfe6fb;
+    --periwinkle-50: #f8f9fe;
+    --rose-100: #f3d6e2;
+    --ink-900: #1b2347;
+    --ink-600: #4d5473;
+    --line-200: #d9def0;
+    --white: #ffffff;
+
+    /* Primitives: type */
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+    --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+    --step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+    --step-2: clamp(1.45rem, 1.25rem + 1vw, 1.95rem);
+    --step-3: clamp(1.8rem, 1.45rem + 1.8vw, 2.6rem);
+    --step-4: clamp(2rem, 1.5rem + 2.6vw, 3.2rem);
+    --leading-tight: 1.15;
+    --leading-normal: 1.55;
+
+    /* Primitives: space */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-section: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+    --container-max: 1080px;
+    --gutter: clamp(1rem, 0.75rem + 1.5vw, 1.5rem);
+
+    /* Primitives: radii and shadows */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 28px;
+    --radius-pill: 999px;
+    --shadow-1: 0 1px 3px rgb(27 35 71 / 0.08);
+    --shadow-2: 0 6px 20px rgb(27 35 71 / 0.1);
+    --duration-fast: 150ms;
+
+    /* Semantic: surfaces */
+    --color-surface: var(--periwinkle-50);
+    --color-surface-raised: var(--white);
+    --color-surface-tint: var(--periwinkle-100);
+    --color-surface-highlight: var(--rose-100);
+    --color-surface-strong: var(--periwinkle-700);
+
+    /* Semantic: text */
+    --color-text: var(--ink-900);
+    --color-text-muted: var(--ink-600);
+    --color-text-inverse: var(--white);
+    --color-text-accent: var(--periwinkle-700);
+
+    /* Semantic: interactive */
+    --color-accent: var(--navy-800);
+    --color-accent-hover: var(--navy-900);
+    --color-accent-contrast: var(--white);
+    --color-badge: var(--periwinkle-700);
+    --color-focus: var(--periwinkle-500);
+
+    /* Semantic: borders */
+    --color-border: var(--line-200);
+    --color-border-strong: var(--periwinkle-200);
+  }
+}

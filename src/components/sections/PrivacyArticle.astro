@@ -1,0 +1,33 @@
+---
+import Container from '../ui/Container.astro';
+import { site, place } from '../../content/site';
+import { homePath, type Lang } from '../../content/i18n';
+import type { PrivacyCopy } from '../../content/types';
+
+interface Props { lang: Lang; copy: PrivacyCopy }
+const { lang, copy } = Astro.props;
+const fill = (s: string) => s.replaceAll('{phone}', site.phoneDisplay).replaceAll('{place}', place[lang]);
+---
+<Container>
+  <article class="legal">
+    <h1>{copy.meta.title}</h1>
+    <p class="text-small text-muted">{copy.updatedLabel}: <time datetime={site.privacyUpdated}>{site.privacyUpdated}</time></p>
+    {copy.sections.map((s) => (
+      <section>
+        <h2>{s.heading}</h2>
+        {s.paragraphs.map((p) => <p>{fill(p)}</p>)}
+      </section>
+    ))}
+    <p class="legal__back"><a href={homePath[lang]}>← {copy.back}</a></p>
+  </article>
+</Container>
+
+<style>
+  @layer components {
+    .legal { max-width: 70ch; padding-top: var(--space-4); }
+    .legal h1 { font-size: var(--step-3); margin-block: var(--space-2); }
+    .legal h2 { font-size: var(--step-1); margin-block: var(--space-6) var(--space-2); }
+    .legal p + p { margin-top: var(--space-2); }
+    .legal__back { margin-top: var(--space-6); }
+  }
+</style>

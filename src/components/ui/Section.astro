@@ -1,0 +1,33 @@
+---
+import Container from './Container.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  tone?: 'default' | 'strong';
+}
+const { id, title, tone = 'default' } = Astro.props;
+const headingId = `${id}-title`;
+---
+<section id={id} class:list={['section', `section--${tone}`]} aria-labelledby={headingId}>
+  <Container>
+    <div class="section__inner">
+      <h2 id={headingId}>{title}</h2>
+      <slot />
+    </div>
+  </Container>
+</section>
+
+<style>
+  @layer components {
+    .section { padding-block: var(--space-section) 0; }
+    .section h2 { margin-bottom: var(--space-5); }
+    .section--strong .section__inner {
+      background: var(--color-surface-strong);
+      color: var(--color-text-inverse);
+      border-radius: var(--radius-md);
+      padding: var(--space-6) var(--space-5);
+    }
+    .section--strong h2 { margin-bottom: var(--space-2); }
+  }
+</style>

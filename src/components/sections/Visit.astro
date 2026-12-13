@@ -1,0 +1,37 @@
+---
+import Section from '../ui/Section.astro';
+import Card from '../ui/Card.astro';
+import { site, place, whatsappUrl } from '../../content/site';
+import type { HomeCopy, Lang } from '../../content/types';
+
+interface Props { lang: Lang; copy: HomeCopy['visit']; whatsappMessage: string }
+const { lang, copy, whatsappMessage } = Astro.props;
+---
+<Section id="visitanos" title={copy.title}>
+  <dl class="visit">
+    <Card>
+      <dt>{copy.hoursLabel}</dt>
+      <dd>{copy.hours}</dd>
+    </Card>
+    <Card>
+      <dt>{copy.whatsappLabel}</dt>
+      <dd><a href={whatsappUrl(whatsappMessage)} rel="noopener">{site.phoneDisplay}</a></dd>
+    </Card>
+    <Card>
+      <dt>{copy.locationLabel}</dt>
+      <dd>{place[lang]}</dd>
+    </Card>
+  </dl>
+</Section>
+
+<style>
+  @layer components {
+    .visit {
+      display: grid;
+      gap: var(--space-4);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    }
+    .visit dt { color: var(--color-text-accent); font-weight: 600; }
+    .visit dd { margin: 0; font-size: var(--step-1); }
+  }
+</style>

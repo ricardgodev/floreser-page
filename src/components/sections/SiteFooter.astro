@@ -1,0 +1,43 @@
+---
+import Container from '../ui/Container.astro';
+import { site } from '../../content/site';
+import { privacyPath, type Lang } from '../../content/i18n';
+
+interface Props {
+  lang: Lang;
+  followLabel?: string;
+  creditLabel?: string;
+  privacyLabel: string;
+  whatsappHref?: string;
+}
+const { lang, followLabel, creditLabel, privacyLabel, whatsappHref } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <Container>
+    {followLabel && (
+      <p>
+        {followLabel}:
+        {whatsappHref && <><a href={whatsappHref} rel="noopener">WhatsApp</a> · </>}
+        <a href={site.social.instagram} rel="noopener">Instagram</a> ·
+        <a href={site.social.facebook} rel="noopener">Facebook</a>
+      </p>
+    )}
+    <p class="text-small">
+      © {year} {site.name} · <a href={privacyPath[lang]}>{privacyLabel}</a>
+      {creditLabel && <> · {creditLabel} <a href={site.credit.url}>{site.credit.name}</a></>}
+    </p>
+  </Container>
+</footer>
+
+<style>
+  @layer components {
+    .site-footer {
+      margin-top: var(--space-section);
+      padding-block: var(--space-5) var(--space-6);
+      border-top: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+    }
+    .site-footer p + p { margin-top: var(--space-2); }
+  }
+</style>

@@ -1,81 +1,11 @@
 ---
-import '../styles/site.css';
-import { langs, langNames, path, links, wa, t, type Lang } from '../i18n/t';
-import { privacy, privacySlug } from '../i18n/privacy';
+import HomePage from '../components/pages/HomePage.astro';
+import { langs, defaultLang, type Lang } from '../content/i18n';
 
 export function getStaticPaths() {
-  return langs.map((l) => ({ params: { lang: l === 'es' ? undefined : l }, props: { lang: l } }));
+  return langs.map((lang) => ({ params: { lang: lang === defaultLang ? undefined : lang }, props: { lang } }));
 }
+
 const { lang } = Astro.props as { lang: Lang };
-const c = t[lang];
-const site = 'https://floreser.rkdlabs.dev';
-const imgs = ['ramos', 'arreglos', 'eventos', 'suscripciones'];
 ---
-<!doctype html>
-<html lang={lang}>
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{c.title}</title>
-  <meta name="description" content={c.desc} />
-  <meta name="theme-color" content="#1f2a5c" />
-  <meta property="og:image" content={site + '/img/hero.jpg'} />
-  <link rel="canonical" href={site + path(lang)} />
-  {langs.map((l) => <link rel="alternate" hreflang={l} href={site + path(l)} />)}
-  <link rel="alternate" hreflang="x-default" href={site + '/'} />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <meta property="og:title" content={c.title} />
-  <meta property="og:description" content={c.desc} />
-  <meta property="og:url" content={site + path(lang)} />
-</head>
-<body>
-  <header class="top">
-    <a class="brand" href={path(lang)}><img src="/img/logo.jpg" width="48" height="48" alt="" /><span>Flore<b>Ser</b> GDL</span></a>
-    <nav aria-label="Language" class="langs">
-      {langs.map((l) => <a href={path(l)} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>{l.toUpperCase()}<span class="sr">{' ' + langNames[l]}</span></a>)}
-    </nav>
-  </header>
-  <main>
-    <section class="hero">
-      <div>
-        <p class="eyebrow">{c.tagline}</p>
-        <h1>{c.lead}</h1>
-        <p class="ctas"><a class="btn" href={wa(c.waMsg)} rel="noopener">{c.wa}</a> <a class="btn alt" href={links.instagram} rel="noopener">{c.cta}</a></p>
-      </div>
-      <img class="hero-img" src="/img/hero.jpg" width="640" height="640" alt={c.services[0].name} />
-      <p class="badge">24/7</p>
-    </section>
-
-    <section class="services" aria-labelledby="s">
-      <h2 id="s">{c.servicesTitle}</h2>
-      <ul>
-        {c.services.map((s, i) => (
-          <li>
-            <img src={`/img/${imgs[i]}.jpg`} alt={s.name} loading="lazy" decoding="async" width="640" height="480" />
-            <h3>{s.name}</h3>
-            <p>{s.text}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="info" aria-labelledby="i">
-      <h2 id="i">{c.infoTitle}</h2>
-      <dl>
-        <div><dt>{c.hoursLabel}</dt><dd>{c.hours}</dd></div>
-        <div><dt>WhatsApp</dt><dd><a href={wa(c.waMsg)} rel="noopener">+52 56 6135 6568</a></dd></div>
-        <div><dt>{c.whereLabel}</dt><dd>{c.where}</dd></div>
-      </dl>
-    </section>
-
-    <section class="shop">
-      <h2>{c.shopTitle}</h2>
-      <p>{c.shopText}</p>
-    </section>
-  </main>
-  <footer>
-    <p>{c.follow}: <a href={wa(c.waMsg)} rel="noopener">WhatsApp</a> · <a href={links.instagram} rel="noopener">Instagram</a> · <a href={links.facebook} rel="noopener">Facebook</a></p>
-    <p class="small">© {new Date().getFullYear()} FloreSer GDL · <a href={privacySlug[lang]}>{privacy[lang].link}</a> · <a href="https://rkdlabs.dev">{c.footer}</a></p>
-  </footer>
-</body>
-</html>
+<HomePage lang={lang} />

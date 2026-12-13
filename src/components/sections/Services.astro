@@ -1,0 +1,53 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Section from '../ui/Section.astro';
+import Card from '../ui/Card.astro';
+import ramos from '../../assets/photos/ramos.jpg';
+import arreglos from '../../assets/photos/arreglos.jpg';
+import eventos from '../../assets/photos/eventos.jpg';
+import suscripciones from '../../assets/photos/suscripciones.jpg';
+import type { HomeCopy, ServiceId } from '../../content/types';
+
+interface Props { copy: HomeCopy['services'] }
+const { copy } = Astro.props;
+
+const images: Record<ServiceId, ImageMetadata> = { ramos, arreglos, eventos, suscripciones };
+---
+<Section id="servicios" title={copy.title}>
+  <ul class="services" role="list">
+    {copy.items.map((item) => (
+      <Card as="li">
+        <Picture
+          class="services__image"
+          src={images[item.id]}
+          alt={item.imageAlt}
+          formats={['avif', 'webp']}
+          widths={[320, 480]}
+          sizes="(min-width: 1000px) 240px, (min-width: 560px) 45vw, 100vw"
+          loading="lazy"
+          decoding="async"
+        />
+        <h3>{item.name}</h3>
+        <p class="text-muted">{item.text}</p>
+      </Card>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  @layer components {
+    .services {
+      display: grid;
+      gap: var(--space-5);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    }
+    .services :global(.services__image) {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+    }
+    .services h3 { margin-block: var(--space-3) var(--space-1); }
+  }
+</style>
