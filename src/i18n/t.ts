@@ -7,9 +7,10 @@ export const links = {
   facebook: 'https://www.facebook.com/FloreSerGDL/',
   instagram: 'https://www.instagram.com/flore.ser.diseno/',
 };
+export const wa = (msg: string) => `https://wa.me/525661356568?text=${encodeURIComponent(msg)}`;
 
 type Copy = {
-  title: string; desc: string; tagline: string; lead: string; cta: string;
+  wa: string; waMsg: string; title: string; desc: string; tagline: string; lead: string; cta: string;
   servicesTitle: string; services: { name: string; text: string }[];
   infoTitle: string; hoursLabel: string; hours: string; whereLabel: string; where: string;
   shopTitle: string; shopText: string; follow: string; placeholder: string; footer: string;
@@ -17,6 +18,7 @@ type Copy = {
 
 export const t: Record<Lang, Copy> = {
   es: {
+    wa: 'Escríbenos por WhatsApp', waMsg: 'Hola FloreSer, me gustaría hacer un pedido.',
     title: 'FloreSer GDL · Florería en Zapopan', desc: 'Ramos, arreglos florales, eventos y suscripciones en Zapopan, Jalisco. Abierto 24/7.',
     tagline: 'Florería en Zapopan, Jalisco', lead: 'Diseño floral para cada momento: ramos, arreglos, eventos y flores frescas cada semana.',
     cta: 'Escríbenos en Instagram',
@@ -32,6 +34,7 @@ export const t: Record<Lang, Copy> = {
     placeholder: 'Contenido provisional', footer: 'Sitio por RKD Labs',
   },
   en: {
+    wa: 'Message us on WhatsApp', waMsg: "Hi FloreSer, I'd like to place an order.",
     title: 'FloreSer GDL · Florist in Zapopan', desc: 'Bouquets, floral arrangements, events and subscriptions in Zapopan, Jalisco. Open 24/7.',
     tagline: 'Florist in Zapopan, Jalisco', lead: 'Floral design for every moment: bouquets, arrangements, events and fresh flowers every week.',
     cta: 'Message us on Instagram',
@@ -47,6 +50,7 @@ export const t: Record<Lang, Copy> = {
     placeholder: 'Placeholder content', footer: 'Site by RKD Labs',
   },
   fr: {
+    wa: 'Écrivez-nous sur WhatsApp', waMsg: 'Bonjour FloreSer, je voudrais passer une commande.',
     title: 'FloreSer GDL · Fleuriste à Zapopan', desc: 'Bouquets, compositions florales, événements et abonnements à Zapopan, Jalisco. Ouvert 24h/24, 7j/7.',
     tagline: 'Fleuriste à Zapopan, Jalisco', lead: 'Art floral pour chaque moment : bouquets, compositions, événements et fleurs fraîches chaque semaine.',
     cta: 'Écrivez-nous sur Instagram',
@@ -62,6 +66,7 @@ export const t: Record<Lang, Copy> = {
     placeholder: 'Contenu provisoire', footer: 'Site par RKD Labs',
   },
   it: {
+    wa: 'Scrivici su WhatsApp', waMsg: 'Ciao FloreSer, vorrei fare un ordine.',
     title: 'FloreSer GDL · Fiorista a Zapopan', desc: 'Bouquet, composizioni floreali, eventi e abbonamenti a Zapopan, Jalisco. Aperto 24/7.',
     tagline: 'Fiorista a Zapopan, Jalisco', lead: 'Design floreale per ogni momento: bouquet, composizioni, eventi e fiori freschi ogni settimana.',
     cta: 'Scrivici su Instagram',
